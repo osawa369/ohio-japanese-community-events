@@ -45,6 +45,21 @@ EVENT_WORDS = [
 JAPAN_WORDS = ["japan", "japanese", "日本", "日米", "sakura", "matsuri", "anime", "taiko"]
 EXCLUDE_WORDS = ["obituary", "arrested", "lawsuit", "murder", "dies at", "death of"]
 
+
+def contains_any(text: str, words: list[str]) -> bool:
+    lowered = text.lower()
+    for word in words:
+        if word.isascii():
+            if re.search(rf"\b{re.escape(word)}\b", lowered):
+                return True
+        elif word in lowered:
+            return True
+    return False
+
+
+def is_japan_related(text: str, source: dict) -> bool:
+    return bool(source.get("japan_specific")) or contains_any(text, JAPAN_WORDS)
+
 MONTHS = {
     "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
     "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
@@ -171,6 +186,8 @@ def parse_json_ld_events(page: str, source: dict) -> list[dict]:
             end = parse_date_value(node.get("endDate")) or start
             if not title or not start:
                 continue
+            if not is_japan_related(f"{title} {clean_text(node.get('description'))}", source):
+                continue
             venue = location_text(node.get("location"))
             events.append({
                 "title": title,
@@ -222,8 +239,9 @@ def parse_dated_links(page: str, source: dict, today: date) -> list[dict]:
         dates = [d for d in find_dates(title) if d >= today - timedelta(days=1)]
         if not dates:
             continue
-        lowered = title.lower()
-        if not any(word in lowered for word in EVENT_WORDS + JAPAN_WORDS):
+        if not contains_any(title, EVENT_WORDS + JAPAN_WORDS):
+            continue
+        if not is_japan_related(title, source):
             continue
         url = safe_url(href, source.get("url", ""))
         if not url:
@@ -305,12 +323,13 @@ def parse_news(xml_text: str, state: str, today: date) -> list[dict]:
     results: list[dict] = []
     for item in parse_rss_items(xml_text):
         title = clean_text(item.get("title"))
-        lowered = title.lower()
-        if not any(word in lowered for word in JAPAN_WORDS):
+        if not contains_any(title, JAPAN_WORDS):
             continue
-        if not any(word in lowered for word in EVENT_WORDS):
+        if not contains_any(title, EVENT_WORDS):
             continue
-        if any(word in lowered for word in EXCLUDE_WORDS):
+        if contains_any(title, EXCLUDE_WORDS):
+            continue
+        if state in STATE_TERMS and not contains_any(title, STATE_TERMS[state]):
             continue
         published = None
         raw_date = item.get("pubdate") or item.get("published") or item.get("updated")
