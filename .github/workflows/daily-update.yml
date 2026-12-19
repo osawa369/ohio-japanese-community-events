@@ -1,0 +1,44 @@
+name: Daily event update
+
+on:
+  schedule:
+    # 13:17 UTC = 08:17 EST / 09:17 EDT. GitHub schedules use UTC and may start a little late.
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-event-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Search official pages and news, then update site data
+        run: python scripts/update_events.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/events.json data/news.json data/status.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Update Japanese community events data"
+            git push
+          fi
