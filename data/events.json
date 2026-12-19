@@ -1,0 +1,57 @@
+[
+  {
+    "city": "Dayton",
+    "description": "現代日本の陶芸作品30点以上を紹介する展示です。",
+    "end_date": "2027-01-03",
+    "source": "Dayton Art Institute",
+    "start_date": "2024-04-13",
+    "state": "OH",
+    "title": "Captivating Clay: Contemporary Japanese Ceramics from the Horvitz Collection",
+    "url": "https://www.daytonartinstitute.org/do-see/exhibitions/2024/04/13/captivating-clay-contemporary-japanese-ceramics-from-the-horvitz-collection",
+    "venue": "Dayton Art Institute"
+  },
+  {
+    "city": "Columbus",
+    "description": "アニメ、コスプレ、ゲーム、日本のポップカルチャーを楽しむコンベンションです。",
+    "end_date": "2027-01-31",
+    "source": "Ohayocon",
+    "start_date": "2027-01-29",
+    "state": "OH",
+    "title": "Ohayocon 2027",
+    "url": "https://ohayocon.online/",
+    "venue": "The Plaza at the Capitol"
+  },
+  {
+    "city": "Novi",
+    "description": "日系企業や日本関連企業とつながる就職フェアです。参加条件は公式ページで確認してください。",
+    "end_date": "2027-03-25",
+    "source": "Japan America Society of Michigan and Southwestern Ontario",
+    "start_date": "2027-03-25",
+    "state": "MI",
+    "title": "2027 Japanese Job Fair",
+    "url": "https://www.zeffy.com/en-US/ticketing/2027-japanese-job-fair-2",
+    "venue": "Novi Civic Center"
+  },
+  {
+    "city": "Fort Wayne",
+    "description": "日本の芸術、工芸、食、文化を紹介する桜祭りです。",
+    "end_date": "2027-05-16",
+    "source": "Cherry Blossom Festival Fort Wayne",
+    "start_date": "2027-05-16",
+    "state": "IN",
+    "title": "Cherry Blossom Festival Fort Wayne 2027",
+    "url": "https://www.cherryblossomfw.com/",
+    "venue": "Purdue University Fort Wayne (PFW)"
+  },
+  {
+    "city": "Delaware",
+    "description": "アジアの食と文化の祭典で、アニメや日本のポップカルチャー関連プログラムも含まれます。",
+    "end_date": "2027-07-11",
+    "source": "Dream Asia Festival",
+    "start_date": "2027-07-09",
+    "state": "OH",
+    "title": "Dream Asia Festival Delaware 2027",
+    "url": "https://www.dreamasiafest.com/delaware2027",
+    "venue": "Delaware County Fairgrounds"
+  }
+]
