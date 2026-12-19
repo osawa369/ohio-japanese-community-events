@@ -43,7 +43,11 @@ EVENT_WORDS = [
     "イベント", "祭り", "展示", "交流会", "講演", "上映", "公演", "セミナー",
 ]
 JAPAN_WORDS = ["japan", "japanese", "日本", "日米", "sakura", "matsuri", "anime", "taiko"]
-EXCLUDE_WORDS = ["obituary", "arrested", "lawsuit", "murder", "dies at", "death of"]
+EXCLUDE_WORDS = [
+    "obituary", "arrested", "lawsuit", "murder", "dies at", "death of",
+    "touchdown", "quarterback", "basketball game", "football game",
+    "baseball game", "hockey game",
+]
 
 
 def contains_any(text: str, words: list[str]) -> bool:
@@ -56,9 +60,6 @@ def contains_any(text: str, words: list[str]) -> bool:
             return True
     return False
 
-
-def is_japan_related(text: str, source: dict) -> bool:
-    return bool(source.get("japan_specific")) or contains_any(text, JAPAN_WORDS)
 
 MONTHS = {
     "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
@@ -186,8 +187,6 @@ def parse_json_ld_events(page: str, source: dict) -> list[dict]:
             end = parse_date_value(node.get("endDate")) or start
             if not title or not start:
                 continue
-            if not is_japan_related(f"{title} {clean_text(node.get('description'))}", source):
-                continue
             venue = location_text(node.get("location"))
             events.append({
                 "title": title,
@@ -240,8 +239,6 @@ def parse_dated_links(page: str, source: dict, today: date) -> list[dict]:
         if not dates:
             continue
         if not contains_any(title, EVENT_WORDS + JAPAN_WORDS):
-            continue
-        if not is_japan_related(title, source):
             continue
         url = safe_url(href, source.get("url", ""))
         if not url:
@@ -323,8 +320,6 @@ def parse_news(xml_text: str, state: str, today: date) -> list[dict]:
     results: list[dict] = []
     for item in parse_rss_items(xml_text):
         title = clean_text(item.get("title"))
-        if not contains_any(title, JAPAN_WORDS):
-            continue
         if not contains_any(title, EVENT_WORDS):
             continue
         if contains_any(title, EXCLUDE_WORDS):

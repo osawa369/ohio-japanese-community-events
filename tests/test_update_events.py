@@ -22,7 +22,7 @@ class UpdateEventsTest(unittest.TestCase):
         self.assertEqual(events[0]["start_date"], "2027-05-16")
         self.assertEqual(events[0]["url"], "https://example.org/festival")
 
-    def test_general_venue_requires_japan_relevance(self):
+    def test_general_venue_events_are_included(self):
         page = """
         <script type="application/ld+json">
         {"@type":"Event","name":"Exploring Feminism","startDate":"2026-02-07","endDate":"2027-01-31"}
@@ -32,7 +32,7 @@ class UpdateEventsTest(unittest.TestCase):
         </script>
         """
         events = updater.parse_json_ld_events(page, {"name": "Museum", "state": "OH", "city": "Dayton", "url": "https://example.org/", "japan_specific": False})
-        self.assertEqual([e["title"] for e in events], ["Japanese Ceramics"])
+        self.assertEqual([e["title"] for e in events], ["Exploring Feminism", "Japanese Ceramics"])
 
     def test_dated_link(self):
         page = '<a href="/event">Japan Festival in Columbus - September 12, 2027</a>'
@@ -51,9 +51,11 @@ class UpdateEventsTest(unittest.TestCase):
         <link>https://example.org/factory</link><pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate></item>
         <item><title>Japan Festival held in Seoul</title><link>https://example.org/seoul</link>
         <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate></item>
+        <item><title>Winter art exhibition opens in Dayton, Ohio</title>
+        <link>https://example.org/art</link><pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate></item>
         </channel></rss>"""
         items = updater.parse_news(xml, "OH", date(2026, 12, 18))
-        self.assertEqual(len(items), 1)
+        self.assertEqual(len(items), 2)
         self.assertEqual(items[0]["state"], "OH")
 
     def test_dedupe_and_expired(self):
