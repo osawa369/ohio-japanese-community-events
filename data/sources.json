@@ -104,6 +104,55 @@
       "state": "WV",
       "url": "https://www.marshall.edu/news/2024/05/japanese-outreach-program-expands-outreach-throughout-region/",
       "japan_specific": true
+    },
+    {
+      "name": "Sidney Alive events",
+      "state": "OH",
+      "city": "Sidney",
+      "url": "https://sidneyalive.org/eventscalendar/",
+      "japan_specific": false
+    },
+    {
+      "name": "Sidney Visitors Bureau events",
+      "state": "OH",
+      "city": "Sidney",
+      "url": "https://www.visitsidneyshelby.com/event/",
+      "japan_specific": false
+    },
+    {
+      "name": "Historic Sidney Theatre",
+      "state": "OH",
+      "city": "Sidney",
+      "url": "https://historicsidneytheatre.ludus.com/index.php",
+      "japan_specific": false
+    },
+    {
+      "name": "Mainstreet Piqua schedule",
+      "state": "OH",
+      "city": "Piqua",
+      "url": "https://mainstreetpiqua.com/2025-schedule-of-events/",
+      "japan_specific": false
+    },
+    {
+      "name": "Johnston Farm & Indian Agency",
+      "state": "OH",
+      "city": "Piqua",
+      "url": "https://www.johnstonfarmohio.com/",
+      "japan_specific": false
+    },
+    {
+      "name": "Troy Main Street events",
+      "state": "OH",
+      "city": "Troy",
+      "url": "https://troymainstreet.org/events",
+      "japan_specific": false
+    },
+    {
+      "name": "Troy Strawberry Festival",
+      "state": "OH",
+      "city": "Troy",
+      "url": "https://troystrawberryfest.com/",
+      "japan_specific": false
     }
   ],
   "searches": [
@@ -154,6 +203,18 @@
     {
       "state": "WV",
       "query": "(festival OR exhibition OR expo OR \"art show\" OR fair) \"West Virginia\" when:7d"
+    },
+    {
+      "state": "OH",
+      "query": "(festival OR exhibition OR expo OR concert OR parade OR market OR event) \"Sidney, Ohio\" when:7d"
+    },
+    {
+      "state": "OH",
+      "query": "(festival OR exhibition OR expo OR concert OR parade OR market OR event) \"Piqua, Ohio\" when:7d"
+    },
+    {
+      "state": "OH",
+      "query": "(festival OR exhibition OR expo OR concert OR parade OR market OR event) \"Troy, Ohio\" when:7d"
     }
   ]
 }

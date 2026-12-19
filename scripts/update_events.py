@@ -29,7 +29,7 @@ USER_AGENT = "OhioJapaneseEventsBot/1.0 (+https://github.com/)"
 MAX_BYTES = 2_000_000
 
 STATE_TERMS = {
-    "OH": ["ohio", "columbus", "cincinnati", "cleveland", "dayton", "akron", "dublin", "toledo"],
+    "OH": ["ohio", "columbus", "cincinnati", "cleveland", "dayton", "akron", "dublin", "toledo", "sidney", "piqua", "troy"],
     "IN": ["indiana", "indianapolis", "fort wayne", "bloomington", "lafayette"],
     "MI": ["michigan", "detroit", "ann arbor", "novi", "grand rapids", "lansing"],
     "KY": ["kentucky", "lexington", "louisville", "frankfort", "georgetown"],

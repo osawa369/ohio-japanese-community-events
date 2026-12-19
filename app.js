@@ -9,6 +9,8 @@ const stateNames = {
   WV: "ウェストバージニア州",
 };
 
+const localCities = ["Sidney", "Piqua", "Troy"];
+
 let organizations = [];
 let events = [];
 let news = [];
@@ -52,30 +54,49 @@ function eventDateLabel(event) {
   return start || end || "日程は公式ページで確認";
 }
 
+function eventCard(event) {
+  const card = el("article", "card");
+  card.append(el("span", "badge", `${stateNames[event.state] || event.state || ""} ${event.city || ""}`.trim()));
+  card.append(el("h3", "", event.title));
+  card.append(el("div", "meta", eventDateLabel(event)));
+  if (event.venue) card.append(el("div", "meta", `会場：${event.venue}`));
+  if (event.description) card.append(el("p", "", event.description));
+  card.append(el("div", "spacer"));
+  const url = safeUrl(event.url);
+  if (url) {
+    const link = el("a", "button", "公式情報を見る");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    card.append(link);
+  }
+  return card;
+}
+
+function renderLocal(state, keyword) {
+  const list = document.getElementById("localList");
+  list.replaceChildren();
+  let total = 0;
+  for (const city of localCities) {
+    const visible = events.filter((item) => item.city === city && matches(item, state, keyword));
+    if (!visible.length) continue;
+    total += visible.length;
+    const group = el("div", "local-group");
+    group.append(el("h3", "city", `${city}（${visible.length}件）`));
+    const grid = el("div", "grid");
+    for (const event of visible) grid.append(eventCard(event));
+    group.append(grid);
+    list.append(group);
+  }
+  document.getElementById("localEmpty").hidden = total > 0;
+}
+
 function renderEvents(state, keyword) {
   const list = document.getElementById("eventList");
   list.replaceChildren();
-  const visible = events.filter((item) => matches(item, state, keyword));
+  const visible = events.filter((item) => !localCities.includes(item.city) && matches(item, state, keyword));
   document.getElementById("eventEmpty").hidden = visible.length > 0;
-
-  for (const event of visible) {
-    const card = el("article", "card");
-    card.append(el("span", "badge", `${stateNames[event.state] || event.state || ""} ${event.city || ""}`.trim()));
-    card.append(el("h3", "", event.title));
-    card.append(el("div", "meta", eventDateLabel(event)));
-    if (event.venue) card.append(el("div", "meta", `会場：${event.venue}`));
-    if (event.description) card.append(el("p", "", event.description));
-    card.append(el("div", "spacer"));
-    const url = safeUrl(event.url);
-    if (url) {
-      const link = el("a", "button", "公式情報を見る");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      card.append(link);
-    }
-    list.append(card);
-  }
+  for (const event of visible) list.append(eventCard(event));
 }
 
 function renderOrganizations(state, keyword) {
@@ -132,6 +153,7 @@ function renderNews(state, keyword) {
 function render() {
   const state = document.getElementById("stateFilter").value;
   const keyword = document.getElementById("keywordFilter").value.trim().toLowerCase();
+  renderLocal(state, keyword);
   renderEvents(state, keyword);
   renderOrganizations(state, keyword);
   renderNews(state, keyword);

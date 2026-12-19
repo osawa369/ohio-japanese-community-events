@@ -24,9 +24,10 @@ a { color: var(--blue); }
 .hero {
   color: #fff;
   background:
-    radial-gradient(circle at 82% 18%, rgba(255,255,255,.22), transparent 18rem),
-    linear-gradient(135deg, #17384f, #24506e 58%, #8f3535);
+    linear-gradient(90deg, rgba(18,42,61,.88), rgba(36,80,110,.72) 55%, rgba(143,53,53,.45)),
+    url("assets/hero.jpg") center 42% / cover no-repeat;
   padding: 56px 0 42px;
+  text-shadow: 0 1px 8px rgba(0,0,0,.35);
 }
 .eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: .82rem; opacity: .86; }
 h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.18; margin: .2em 0 .35em; }
@@ -70,6 +71,8 @@ h2 { font-size: clamp(1.55rem, 4vw, 2.2rem); border-left: 6px solid var(--accent
   text-decoration: none; border-radius: 999px; padding: .45rem .95rem; font-weight: 700;
 }
 .button:hover { background: #183a52; }
+.local-group { margin-top: 1.6rem; }
+.local-group h3.city { font-size: 1.35rem; margin: 0 0 .7rem; color: var(--blue); }
 .news-list { display: grid; gap: .7rem; }
 .news-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1rem; }
 .news-item h3 { margin: 0 0 .25rem; font-size: 1rem; line-height: 1.5; }

@@ -1,1 +1,145 @@
-[{"city":"Dayton","description":"現代日本の陶芸作品30点以上を紹介する展示です。","end_date":"2027-01-03","source":"Dayton Art Institute","start_date":"2024-04-13","state":"OH","title":"Captivating Clay: Contemporary Japanese Ceramics from the Horvitz Collection","url":"https://www.daytonartinstitute.org/do-see/exhibitions/2024/04/13/captivating-clay-contemporary-japanese-ceramics-from-the-horvitz-collection","venue":"Dayton Art Institute"},{"city":"Columbus","description":"アニメ、コスプレ、ゲーム、日本のポップカルチャーを楽しむコンベンションです。","end_date":"2027-01-31","source":"Ohayocon","start_date":"2027-01-29","state":"OH","title":"Ohayocon 2027","url":"https://ohayocon.online/","venue":"The Plaza at the Capitol"},{"city":"Novi","description":"日系企業や日本関連企業とつながる就職フェアです。参加条件は公式ページで確認してください。","end_date":"2027-03-25","source":"Japan America Society of Michigan and Southwestern Ontario","start_date":"2027-03-25","state":"MI","title":"2027 Japanese Job Fair","url":"https://www.zeffy.com/en-US/ticketing/2027-japanese-job-fair-2","venue":"Novi Civic Center"},{"city":"Fort Wayne","description":"日本の芸術、工芸、食、文化を紹介する桜祭りです。","end_date":"2027-05-16","source":"Cherry Blossom Festival Fort Wayne","start_date":"2027-05-16","state":"IN","title":"Cherry Blossom Festival Fort Wayne 2027","url":"https://www.cherryblossomfw.com/","venue":"Purdue University Fort Wayne (PFW)"},{"city":"Delaware","description":"アジアの食と文化の祭典で、アニメや日本のポップカルチャー関連プログラムも含まれます。","end_date":"2027-07-11","source":"Dream Asia Festival","start_date":"2027-07-09","state":"OH","title":"Dream Asia Festival Delaware 2027","url":"https://www.dreamasiafest.com/delaware2027","venue":"Delaware County Fairgrounds"}]
+[
+  {
+    "city": "Dayton",
+    "description": "現代日本の陶芸作品30点以上を紹介する展示です。",
+    "end_date": "2027-01-03",
+    "source": "Dayton Art Institute",
+    "start_date": "2024-04-13",
+    "state": "OH",
+    "title": "Captivating Clay: Contemporary Japanese Ceramics from the Horvitz Collection",
+    "url": "https://www.daytonartinstitute.org/do-see/exhibitions/2024/04/13/captivating-clay-contemporary-japanese-ceramics-from-the-horvitz-collection",
+    "venue": "Dayton Art Institute"
+  },
+  {
+    "city": "Columbus",
+    "description": "アニメ、コスプレ、ゲーム、日本のポップカルチャーを楽しむコンベンションです。",
+    "end_date": "2027-01-31",
+    "source": "Ohayocon",
+    "start_date": "2027-01-29",
+    "state": "OH",
+    "title": "Ohayocon 2027",
+    "url": "https://ohayocon.online/",
+    "venue": "The Plaza at the Capitol"
+  },
+  {
+    "city": "Novi",
+    "description": "日系企業や日本関連企業とつながる就職フェアです。参加条件は公式ページで確認してください。",
+    "end_date": "2027-03-25",
+    "source": "Japan America Society of Michigan and Southwestern Ontario",
+    "start_date": "2027-03-25",
+    "state": "MI",
+    "title": "2027 Japanese Job Fair",
+    "url": "https://www.zeffy.com/en-US/ticketing/2027-japanese-job-fair-2",
+    "venue": "Novi Civic Center"
+  },
+  {
+    "city": "Fort Wayne",
+    "description": "日本の芸術、工芸、食、文化を紹介する桜祭りです。",
+    "end_date": "2027-05-16",
+    "source": "Cherry Blossom Festival Fort Wayne",
+    "start_date": "2027-05-16",
+    "state": "IN",
+    "title": "Cherry Blossom Festival Fort Wayne 2027",
+    "url": "https://www.cherryblossomfw.com/",
+    "venue": "Purdue University Fort Wayne (PFW)"
+  },
+  {
+    "city": "Delaware",
+    "description": "アジアの食と文化の祭典で、アニメや日本のポップカルチャー関連プログラムも含まれます。",
+    "end_date": "2027-07-11",
+    "source": "Dream Asia Festival",
+    "start_date": "2027-07-09",
+    "state": "OH",
+    "title": "Dream Asia Festival Delaware 2027",
+    "url": "https://www.dreamasiafest.com/delaware2027",
+    "venue": "Delaware County Fairgrounds"
+  },
+  {
+    "title": "A Christmas Carol",
+    "state": "OH",
+    "city": "Sidney",
+    "venue": "Historic Sidney Theatre",
+    "start_date": "2026-12-18",
+    "end_date": "2026-12-20",
+    "description": "Historic Sidney Theatreのクリスマス公演です。12月19日は14時と19時、20日は14時開演です。",
+    "url": "https://historicsidneytheatre.ludus.com/index.php",
+    "source": "Historic Sidney Theatre"
+  },
+  {
+    "title": "Bayou Blue",
+    "state": "OH",
+    "city": "Sidney",
+    "venue": "Historic Sidney Theatre",
+    "start_date": "2027-01-16",
+    "end_date": "2027-01-16",
+    "description": "Historic Sidney Theatreの音楽公演です。19時開演です。",
+    "url": "https://historicsidneytheatre.ludus.com/index.php",
+    "source": "Historic Sidney Theatre"
+  },
+  {
+    "title": "The 2027 Spotlight Gala",
+    "state": "OH",
+    "city": "Sidney",
+    "venue": "Historic Sidney Theatre",
+    "start_date": "2027-01-30",
+    "end_date": "2027-01-30",
+    "description": "Historic Sidney Theatreのガラ公演です。18時開始です。",
+    "url": "https://historicsidneytheatre.ludus.com/index.php",
+    "source": "Historic Sidney Theatre"
+  },
+  {
+    "title": "Lend Me A Soprano",
+    "state": "OH",
+    "city": "Sidney",
+    "venue": "Historic Sidney Theatre",
+    "start_date": "2027-02-26",
+    "end_date": "2027-02-28",
+    "description": "Historic Sidney Theatreの舞台公演です。",
+    "url": "https://historicsidneytheatre.ludus.com/index.php",
+    "source": "Historic Sidney Theatre"
+  },
+  {
+    "title": "Gateway Arts Council Presents: The Linda Ronstadt Experience",
+    "state": "OH",
+    "city": "Sidney",
+    "venue": "Sidney High School Auditorium",
+    "start_date": "2027-02-28",
+    "end_date": "2027-02-28",
+    "description": "Gateway Arts Councilの公演シリーズです。",
+    "url": "https://www.visitsidneyshelby.com/event/",
+    "source": "Sidney Visitors Bureau"
+  },
+  {
+    "title": "New Year, New You: Guided Canal Walk",
+    "state": "OH",
+    "city": "Piqua",
+    "venue": "Johnston Farm & Indian Agency",
+    "start_date": "2027-01-01",
+    "end_date": "2027-01-01",
+    "description": "Miami and Erie Canal沿いを歩くガイド付きウォークです。正午開始、参加費10ドルです。",
+    "url": "https://www.johnstonfarmohio.com/",
+    "source": "Johnston Farm & Indian Agency"
+  },
+  {
+    "title": "Santa House Hours - Evening",
+    "state": "OH",
+    "city": "Troy",
+    "venue": "Prouty Plaza",
+    "start_date": "2026-12-20",
+    "end_date": "2026-12-20",
+    "description": "ダウンタウンTroyのProuty PlazaにあるSanta Houseの夜間開放です。",
+    "url": "https://troymainstreet.org/events",
+    "source": "Troy Main Street"
+  },
+  {
+    "title": "Troy Strawberry Festival 2027",
+    "state": "OH",
+    "city": "Troy",
+    "venue": "Downtown Troy / Great Miami River levee",
+    "start_date": "2027-06-05",
+    "end_date": "2027-06-06",
+    "description": "第50回Troy Strawberry Festivalです。いちごの食べ物、工芸、エンターテインメントが楽しめます。",
+    "url": "https://troystrawberryfest.com/",
+    "source": "Troy Area Chamber of Commerce"
+  }
+]
