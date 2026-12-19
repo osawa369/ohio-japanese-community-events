@@ -133,27 +133,27 @@
     },
     {
       "state": "OH",
-      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair OR conference) Ohio when:7d"
+      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair) Ohio when:7d"
     },
     {
       "state": "IN",
-      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair OR conference) Indiana when:7d"
+      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair) Indiana when:7d"
     },
     {
       "state": "MI",
-      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair OR conference) Michigan when:7d"
+      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair) Michigan when:7d"
     },
     {
       "state": "KY",
-      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair OR conference) Kentucky when:7d"
+      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair) Kentucky when:7d"
     },
     {
       "state": "PA",
-      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair OR conference) Pennsylvania when:7d"
+      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair) Pennsylvania when:7d"
     },
     {
       "state": "WV",
-      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair OR conference) \"West Virginia\" when:7d"
+      "query": "(festival OR exhibition OR expo OR \"art show\" OR fair) \"West Virginia\" when:7d"
     }
   ]
 }

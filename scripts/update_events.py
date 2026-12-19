@@ -37,7 +37,8 @@ STATE_TERMS = {
     "WV": ["west virginia", "huntington", "charleston", "morgantown", "wheeling"],
 }
 EVENT_WORDS = [
-    "event", "festival", "exhibition", "expo", "fair", "conference", "workshop",
+    "event", "festival", "exhibition", "expo", "county fair", "state fair",
+    "job fair", "art fair", "craft fair", "workshop",
     "lecture", "screening", "performance", "concert", "meetup", "gala",
     "seminar", "celebration", "matsuri", "bon odori", "cherry blossom",
     "イベント", "祭り", "展示", "交流会", "講演", "上映", "公演", "セミナー",
@@ -45,8 +46,9 @@ EVENT_WORDS = [
 JAPAN_WORDS = ["japan", "japanese", "日本", "日米", "sakura", "matsuri", "anime", "taiko"]
 EXCLUDE_WORDS = [
     "obituary", "arrested", "lawsuit", "murder", "dies at", "death of",
-    "touchdown", "quarterback", "basketball game", "football game",
-    "baseball game", "hockey game",
+    "touchdown", "quarterback", "basketball", "football", "baseball",
+    "hockey", "wrestling", "press conference", "fair trial", "fair pay",
+    "court of appeals", "conviction",
 ]
 
 

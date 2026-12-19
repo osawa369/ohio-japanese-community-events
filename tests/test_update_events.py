@@ -53,6 +53,8 @@ class UpdateEventsTest(unittest.TestCase):
         <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate></item>
         <item><title>Winter art exhibition opens in Dayton, Ohio</title>
         <link>https://example.org/art</link><pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate></item>
+        <item><title>Ohio Athletic Conference to Sponsor Flag Football</title>
+        <link>https://example.org/sports2</link><pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate></item>
         </channel></rss>"""
         items = updater.parse_news(xml, "OH", date(2026, 12, 18))
         self.assertEqual(len(items), 2)
