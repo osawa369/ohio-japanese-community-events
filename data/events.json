@@ -11,6 +11,17 @@
     "source": "Historic Sidney Theatre"
   },
   {
+    "title": "Santa House Hours - Evening",
+    "state": "OH",
+    "city": "Troy",
+    "venue": "Prouty Plaza",
+    "start_date": "2026-12-20",
+    "end_date": "2026-12-20",
+    "description": "ダウンタウンTroyのProuty PlazaにあるSanta Houseの夜間開放です。",
+    "url": "https://troymainstreet.org/events",
+    "source": "Troy Main Street"
+  },
+  {
     "city": "Dayton",
     "description": "現代日本の陶芸作品30点以上を紹介する展示です。",
     "end_date": "2027-01-03",
@@ -42,17 +53,6 @@
     "description": "See timeless Bible stories reimagined through paintings, prints, sculpture and more.",
     "url": "https://www.daytonartinstitute.org/do-see/exhibitions/2026/11/14/good-book-bible-stories-from-the-collection",
     "source": "Dayton Art Institute exhibitions"
-  },
-  {
-    "title": "Santa House Hours - Evening",
-    "state": "OH",
-    "city": "Troy",
-    "venue": "Prouty Plaza",
-    "start_date": "2026-12-20",
-    "end_date": "2026-12-20",
-    "description": "ダウンタウンTroyのProuty PlazaにあるSanta Houseの夜間開放です。",
-    "url": "https://troymainstreet.org/events",
-    "source": "Troy Main Street"
   },
   {
     "title": "New Year, New You: Guided Canal Walk",
