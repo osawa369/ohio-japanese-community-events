@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日系企業一覧（CSV表示）</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1d2733; background: #f7f4ee; }
+    header { padding: 1.2rem 1rem .6rem; }
+    h1 { font-size: 1.4rem; margin: 0 0 .6rem; }
+    .actions a { display: inline-block; margin-right: .8rem; font-weight: 700; color: #17384f; }
+    .table-wrap { overflow-x: auto; padding: 0 1rem 2rem; }
+    table { border-collapse: collapse; background: #fff; font-size: .88rem; }
+    th, td { border: 1px solid #d8dee6; padding: .45rem .6rem; text-align: left; vertical-align: top; min-width: 7rem; }
+    th { background: #1f4e79; color: #fff; position: sticky; top: 0; }
+    td a { color: #0563c1; word-break: break-all; }
+    #status { padding: 0 1rem; color: #555; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">日系企業一覧（CSV）</h1>
+    <p class="actions">
+      <a href="./">トップページに戻る</a>
+      <a id="download" href="#" download>CSVファイルをダウンロード</a>
+    </p>
+  </header>
+  <p id="status">読み込んでいます…</p>
+  <div class="table-wrap"><table id="table"></table></div>
+  <script>
+    const FILES = {
+      ohio: { path: "downloads/ohio-japanese-companies.csv", title: "オハイオ州の日系企業一覧（CSV）" },
+      detroit: { path: "downloads/detroit-area-japanese-companies.csv", title: "デトロイト近郊の日系企業一覧（CSV）" }
+    };
+    const key = new URLSearchParams(location.search).get("file");
+    const file = FILES[key] || FILES.ohio;
+    document.title = file.title;
+    document.getElementById("title").textContent = file.title;
+    document.getElementById("download").href = file.path;
+
+    function parseCsv(text) {
+      const rows = []; let row = [], cell = "", quoted = false;
+      text = text.replace(/^\uFEFF/, "");
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) {
+          if (c === '"') {
+            if (text[i + 1] === '"') { cell += '"'; i++; } else { quoted = false; }
+          } else { cell += c; }
+        } else if (c === '"') { quoted = true; }
+        else if (c === ",") { row.push(cell); cell = ""; }
+        else if (c === "\n" || c === "\r") {
+          if (c === "\r" && text[i + 1] === "\n") i++;
+          row.push(cell); cell = "";
+          if (row.length > 1 || row[0] !== "") rows.push(row);
+          row = [];
+        } else { cell += c; }
+      }
+      if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+
+    fetch(file.path)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(text => {
+        const rows = parseCsv(text);
+        const table = document.getElementById("table");
+        rows.forEach((cells, ri) => {
+          const tr = document.createElement("tr");
+          cells.forEach(value => {
+            const el = document.createElement(ri === 0 ? "th" : "td");
+            if (/^https?:\/\//.test(value)) {
+              const a = document.createElement("a");
+              a.href = value; a.textContent = value;
+              a.target = "_blank"; a.rel = "noopener noreferrer";
+              el.appendChild(a);
+            } else { el.textContent = value; }
+            tr.appendChild(el);
+          });
+          table.appendChild(tr);
+        });
+        document.getElementById("status").textContent = (rows.length - 1) + "件を表示しています。";
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "CSVファイルを読み込めませんでした。ダウンロードしてお開きください。";
+      });
+  </script>
+</body>
+</html>
