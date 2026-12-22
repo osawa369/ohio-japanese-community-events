@@ -1,27 +1,5 @@
 [
   {
-    "title": "A Christmas Carol",
-    "state": "OH",
-    "city": "Sidney",
-    "venue": "Historic Sidney Theatre",
-    "start_date": "2026-12-18",
-    "end_date": "2026-12-20",
-    "description": "Historic Sidney Theatreのクリスマス公演です。12月19日は14時と19時、20日は14時開演です。",
-    "url": "https://historicsidneytheatre.ludus.com/index.php",
-    "source": "Historic Sidney Theatre"
-  },
-  {
-    "title": "Santa House Hours - Evening",
-    "state": "OH",
-    "city": "Troy",
-    "venue": "Prouty Plaza",
-    "start_date": "2026-12-20",
-    "end_date": "2026-12-20",
-    "description": "ダウンタウンTroyのProuty PlazaにあるSanta Houseの夜間開放です。",
-    "url": "https://troymainstreet.org/events",
-    "source": "Troy Main Street"
-  },
-  {
     "city": "Dayton",
     "description": "現代日本の陶芸作品30点以上を紹介する展示です。",
     "end_date": "2027-01-03",
