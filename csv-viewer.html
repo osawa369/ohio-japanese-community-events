@@ -30,7 +30,8 @@
   <script>
     const FILES = {
       ohio: { path: "downloads/ohio-japanese-companies.csv", title: "オハイオ州の日系企業一覧（CSV）" },
-      detroit: { path: "downloads/detroit-area-japanese-companies.csv", title: "デトロイト近郊の日系企業一覧（CSV）" }
+      detroit: { path: "downloads/detroit-area-japanese-companies.csv", title: "デトロイト近郊の日系企業一覧（CSV）" },
+      "detroit-additional": { path: "downloads/detroit-area-japanese-companies-additional.csv", title: "デトロイト近郊の日系企業一覧・追加分（CSV）" }
     };
     const key = new URLSearchParams(location.search).get("file");
     const file = FILES[key] || FILES.ohio;
