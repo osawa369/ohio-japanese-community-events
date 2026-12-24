@@ -4,117 +4,172 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>オハイオ・近隣州 日本人コミュニティ＆イベント</title>
-  <meta name="description" content="オハイオ州と近隣州の日本人コミュニティ、日米交流団体と、日本関連・一般の展示会・祭り・イベント情報。">
+  <meta name="description" content="オハイオ州と近隣州の日本人コミュニティ、日米交流団体と、日本関連・一般の展示会・祭り・イベント情報。Sidney・Piqua・Troyの地元イベントと日系企業一覧も掲載。">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="hero">
+  <header class="site-head">
     <div class="wrap">
-      <p class="eyebrow">Ohio &amp; Neighboring States</p>
-      <h1>オハイオ・近隣州<br>日本人コミュニティ＆イベント</h1>
-      <div class="file-buttons">
-        <span class="file-group">
-          <a class="file-button" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fosawa369.github.io%2Fohio-japanese-community-events%2Fdownloads%2Fohio-japanese-companies.xlsx" target="_blank" rel="noopener noreferrer">オハイオ州の日系企業一覧（Excel）を開く</a>
-          <a class="file-download" href="downloads/ohio-japanese-companies.xlsx" download>ダウンロード</a>
-        </span>
-        <span class="file-group">
-          <a class="file-button" href="csv-viewer.html?file=ohio" target="_blank" rel="noopener noreferrer">オハイオ州の日系企業一覧（CSV）を表示</a>
-          <a class="file-download" href="downloads/ohio-japanese-companies.csv" download>ダウンロード</a>
-        </span>
-        <span class="file-group">
-          <a class="file-button" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fosawa369.github.io%2Fohio-japanese-community-events%2Fdownloads%2Fdetroit-area-japanese-companies.xlsx" target="_blank" rel="noopener noreferrer">デトロイト近郊の日系企業一覧（Excel）を開く</a>
-          <a class="file-download" href="downloads/detroit-area-japanese-companies.xlsx" download>ダウンロード</a>
-        </span>
-        <span class="file-group">
-          <a class="file-button" href="csv-viewer.html?file=detroit" target="_blank" rel="noopener noreferrer">デトロイト近郊の日系企業一覧（CSV）を表示</a>
-          <a class="file-download" href="downloads/detroit-area-japanese-companies.csv" download>ダウンロード</a>
-        </span>
-        <span class="file-group">
-          <a class="file-button" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fosawa369.github.io%2Fohio-japanese-community-events%2Fdownloads%2Fdetroit-area-japanese-companies-additional.xlsx" target="_blank" rel="noopener noreferrer">デトロイト近郊の日系企業一覧・追加分（Excel）を開く</a>
-          <a class="file-download" href="downloads/detroit-area-japanese-companies-additional.xlsx" download>ダウンロード</a>
-        </span>
-        <span class="file-group">
-          <a class="file-button" href="csv-viewer.html?file=detroit-additional" target="_blank" rel="noopener noreferrer">デトロイト近郊の日系企業一覧・追加分（CSV）を表示</a>
-          <a class="file-download" href="downloads/detroit-area-japanese-companies-additional.csv" download>ダウンロード</a>
-        </span>
-      </div>
-      <p class="lead">オハイオ州と、インディアナ・ミシガン・ケンタッキー・ペンシルベニア・ウェストバージニア各州の日本人コミュニティ、日米交流団体と、日本関連・一般の展示会やイベントをまとめています。</p>
-      <p id="status" class="status">情報を読み込んでいます…</p>
-      <nav class="jump" aria-label="ページ内リンク">
+      <a class="site-name" href="./">オハイオ・近隣州 日本人コミュニティ＆イベント
+        <small>Ohio &amp; Neighboring States</small></a>
+      <nav class="main" aria-label="ページ内リンク">
         <a href="#local">地元イベント</a>
         <a href="#events">イベント</a>
+        <a href="#companies">日系企業一覧</a>
         <a href="#organizations">団体・集まり</a>
         <a href="#news">新着候補</a>
-        <a href="#about">このサイトについて</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="toolbar" aria-label="絞り込み">
-      <label>
-        州
-        <select id="stateFilter">
-          <option value="">すべての州</option>
-          <option value="OH">オハイオ州 (OH)</option>
-          <option value="IN">インディアナ州 (IN)</option>
-          <option value="MI">ミシガン州 (MI)</option>
-          <option value="KY">ケンタッキー州 (KY)</option>
-          <option value="PA">ペンシルベニア州 (PA)</option>
-          <option value="WV">ウェストバージニア州 (WV)</option>
-        </select>
-      </label>
-      <label class="search">
-        キーワード
-        <input id="keywordFilter" type="search" placeholder="例：展示、祭り、Columbus">
-      </label>
-    </section>
-
-    <section id="local">
-      <div class="section-head">
-        <h2>地元イベント（Sidney・Piqua・Troy）</h2>
-        <p>Sidney、Piqua、Troyの地元イベントを市ごとに分けて掲載します。公式ページと検索結果を毎日確認します。</p>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>オハイオ・近隣州<br>日本人コミュニティ＆イベント</h1>
+        <p class="lead">Sidney・Piqua・Troyの地元イベントから、オハイオ州と近隣州の日本人コミュニティ、日米交流団体、展示会や祭りまで。毎日自動で確認してまとめています。</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#local">地元イベントを見る</a>
+          <a class="btn btn-ghost" href="#companies">日系企業一覧へ</a>
+        </div>
+        <p id="status" class="status"><span class="dot" aria-hidden="true"></span><span id="statusText">情報を読み込んでいます…</span></p>
       </div>
-      <div id="localList"></div>
-      <p id="localEmpty" class="empty" hidden>条件に合う地元イベントはまだありません。</p>
-    </section>
+      <figure class="hero-photo">
+        <img src="assets/hero.jpg" alt="木々に囲まれた駐車場と青空">
+      </figure>
+    </div>
+  </div>
 
-    <section id="events">
-      <div class="section-head">
-        <h2>今後のイベント</h2>
-        <p>日本関連のものに加え、一般の展示会、祭り、交流会、講演なども掲載します。日時は変更される場合があるため、参加前に公式ページでご確認ください。</p>
+  <div class="route">
+    <div class="wrap">
+      <p class="route-label">I-75沿いの町々 — このサイトの中心はSidney・Piqua・Troyです</p>
+      <div class="route-line" aria-hidden="true">
+        <span class="stop">Detroit</span><span class="stop">Toledo</span><span class="stop">Findlay</span>
+        <span class="stop">Lima</span><span class="stop home">Sidney</span><span class="stop home">Piqua</span>
+        <span class="stop home">Troy</span><span class="stop">Dayton</span><span class="stop">Cincinnati</span>
       </div>
-      <div id="eventList" class="grid"></div>
-      <p id="eventEmpty" class="empty" hidden>条件に合うイベントはまだありません。</p>
-    </section>
+    </div>
+  </div>
 
-    <section id="organizations">
-      <div class="section-head">
-        <h2>日本人コミュニティ・日米交流団体</h2>
-        <p>公式サイトへのリンクです。活動内容や会員条件は各団体でご確認ください。</p>
+  <main>
+    <div class="wrap">
+      <section class="toolbar" aria-label="絞り込み">
+        <label>
+          州
+          <select id="stateFilter">
+            <option value="">すべての州</option>
+            <option value="OH">オハイオ州 (OH)</option>
+            <option value="IN">インディアナ州 (IN)</option>
+            <option value="MI">ミシガン州 (MI)</option>
+            <option value="KY">ケンタッキー州 (KY)</option>
+            <option value="PA">ペンシルベニア州 (PA)</option>
+            <option value="WV">ウェストバージニア州 (WV)</option>
+          </select>
+        </label>
+        <label class="search">
+          キーワード
+          <input id="keywordFilter" type="search" placeholder="例：展示、祭り、Columbus">
+        </label>
+      </section>
+
+      <section id="local">
+        <div class="section-head">
+          <h2>地元イベント</h2>
+          <p>Sidney、Piqua、Troyの地元イベントを市ごとに分けて掲載します。公式ページと検索結果を毎日確認します。</p>
+        </div>
+        <div id="localList"></div>
+        <p id="localEmpty" class="empty" hidden>条件に合う地元イベントはまだありません。</p>
+      </section>
+
+      <section id="events">
+        <div class="section-head">
+          <h2>今後のイベント</h2>
+          <p>日本関連のものに加え、一般の展示会、祭り、交流会、講演なども掲載します。日時は変更される場合があるため、参加前に公式ページでご確認ください。</p>
+        </div>
+        <div id="eventList" class="events-two"></div>
+        <p id="eventEmpty" class="empty" hidden>条件に合うイベントはまだありません。</p>
+      </section>
+    </div>
+
+    <section class="companies" id="companies">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>日系企業一覧</h2>
+          <p>会社名、住所、電話番号、事業内容の一覧です。Excelはブラウザで開けます。CSVは表として表示できます。保存もできます。</p>
+        </div>
+        <table class="lists">
+          <thead><tr><th scope="col">一覧</th><th scope="col">Excel</th><th scope="col">CSV</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="list-name">オハイオ州の日系企業一覧<small>50件（Sidney・Piqua・Troy・Dayton近郊ほか）</small></td>
+              <td><span class="file-links">
+                <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fosawa369.github.io%2Fohio-japanese-community-events%2Fdownloads%2Fohio-japanese-companies.xlsx" target="_blank" rel="noopener noreferrer">Excelを開く</a>
+                <a class="save" href="downloads/ohio-japanese-companies.xlsx" download>Excelを保存</a>
+              </span></td>
+              <td><span class="file-links">
+                <a href="csv-viewer.html?file=ohio" target="_blank" rel="noopener noreferrer">CSVを表示</a>
+                <a class="save" href="downloads/ohio-japanese-companies.csv" download>CSVを保存</a>
+              </span></td>
+            </tr>
+            <tr>
+              <td class="list-name">デトロイト近郊の日系企業一覧<small>98件（主な確認済み企業）</small></td>
+              <td><span class="file-links">
+                <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fosawa369.github.io%2Fohio-japanese-community-events%2Fdownloads%2Fdetroit-area-japanese-companies.xlsx" target="_blank" rel="noopener noreferrer">Excelを開く</a>
+                <a class="save" href="downloads/detroit-area-japanese-companies.xlsx" download>Excelを保存</a>
+              </span></td>
+              <td><span class="file-links">
+                <a href="csv-viewer.html?file=detroit" target="_blank" rel="noopener noreferrer">CSVを表示</a>
+                <a class="save" href="downloads/detroit-area-japanese-companies.csv" download>CSVを保存</a>
+              </span></td>
+            </tr>
+            <tr>
+              <td class="list-name">デトロイト近郊の日系企業一覧・追加分<small>90件</small></td>
+              <td><span class="file-links">
+                <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fosawa369.github.io%2Fohio-japanese-community-events%2Fdownloads%2Fdetroit-area-japanese-companies-additional.xlsx" target="_blank" rel="noopener noreferrer">Excelを開く</a>
+                <a class="save" href="downloads/detroit-area-japanese-companies-additional.xlsx" download>Excelを保存</a>
+              </span></td>
+              <td><span class="file-links">
+                <a href="csv-viewer.html?file=detroit-additional" target="_blank" rel="noopener noreferrer">CSVを表示</a>
+                <a class="save" href="downloads/detroit-area-japanese-companies-additional.csv" download>CSVを保存</a>
+              </span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div id="organizationList" class="grid"></div>
-      <p id="organizationEmpty" class="empty" hidden>条件に合う団体はまだありません。</p>
     </section>
 
-    <section id="news">
-      <div class="section-head">
-        <h2>検索で見つかった新着候補</h2>
-        <p>毎日1回の検索で見つかった、日本関連・一般イベントの可能性がある新着情報です。開催日や場所が確定していないものも含むため、リンク先で内容をご確認ください。</p>
-      </div>
-      <div id="newsList" class="news-list"></div>
-      <p id="newsEmpty" class="empty" hidden>新着候補はまだありません。次回の自動検索で追加されます。</p>
-    </section>
+    <div class="wrap">
+      <section id="organizations">
+        <div class="section-head">
+          <h2>日本人コミュニティ・日米交流団体</h2>
+          <p>公式サイトへのリンクです。活動内容や会員条件は各団体でご確認ください。</p>
+        </div>
+        <div id="organizationList" class="orgs"></div>
+        <p id="organizationEmpty" class="empty" hidden>条件に合う団体はまだありません。</p>
+      </section>
 
-    <section id="about" class="about">
-      <h2>このサイトについて</h2>
-      <p>このサイトは、登録した団体・会場の公式ページと、州ごとの検索結果を1日1回確認し、見つかったイベント情報を自動で反映します。自動取得した情報には誤りや古い内容が含まれる可能性があります。最新情報は必ずリンク先の公式情報でご確認ください。</p>
-      <p>掲載情報の修正・追加の希望は、サイト管理者へお知らせください。</p>
-    </section>
+      <section id="news">
+        <div class="section-head">
+          <h2>検索で見つかった新着候補</h2>
+          <p>毎日1回の検索で見つかった、日本関連・一般イベントの可能性がある新着情報です。重複を取り除き、最初は5件だけ表示します。</p>
+        </div>
+        <p class="news-note">開催日や場所が確定していないものも含みます。リンク先で内容をご確認ください。</p>
+        <div id="newsList"></div>
+        <p id="newsEmpty" class="empty" hidden>新着候補はまだありません。次回の自動検索で追加されます。</p>
+      </section>
+
+      <section id="about" class="about">
+        <h2>このサイトについて</h2>
+        <p>このサイトは、登録した団体・会場の公式ページと、州ごとの検索結果を1日1回確認し、見つかったイベント情報を自動で反映します。自動取得した情報には誤りや古い内容が含まれる可能性があります。最新情報は必ずリンク先の公式情報でご確認ください。</p>
+        <p>掲載情報の修正・追加の希望は、サイト管理者へお知らせください。</p>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <div class="wrap">Ohio &amp; Neighboring States Japanese Community / Events</div>
+    <div class="wrap">
+      <span>オハイオ・近隣州 日本人コミュニティ＆イベント</span>
+      <span>毎日1回、自動で確認・更新します</span>
+    </div>
   </footer>
   <script src="app.js" defer></script>
 </body>

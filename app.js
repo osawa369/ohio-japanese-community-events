@@ -10,6 +10,7 @@ const stateNames = {
 };
 
 const localCities = ["Sidney", "Piqua", "Troy"];
+const NEWS_FIRST_SHOWN = 5;
 
 let organizations = [];
 let events = [];
@@ -37,40 +38,79 @@ function matches(item, state, keyword) {
   return JSON.stringify(item).toLowerCase().includes(keyword);
 }
 
-function formatDate(value) {
-  if (!value) return "";
-  const date = new Date(`${value.slice(0, 10)}T12:00:00`);
-  if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("ja-JP", {
-    year: "numeric", month: "long", day: "numeric", weekday: "short",
-  }).format(date);
+function parseDate(value) {
+  if (!value) return null;
+  const date = new Date(`${String(value).slice(0, 10)}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function eventDateLabel(event) {
-  if (event.date_label) return event.date_label;
-  const start = formatDate(event.start_date);
-  const end = formatDate(event.end_date);
-  if (start && end && event.start_date !== event.end_date) return `${start} ～ ${end}`;
-  return start || end || "日程は公式ページで確認";
+const weekdayNames = ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"];
+
+// Builds the large date block: month / day / weekday, with an
+// "ongoing until ..." form for exhibitions already under way.
+function dateBlock(event) {
+  const box = el("div", "date");
+  const start = parseDate(event.start_date);
+  const end = parseDate(event.end_date);
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+
+  if (event.date_label) {
+    box.append(el("span", "month", "日程"));
+    box.append(el("span", "day", event.date_label));
+    return box;
+  }
+  if (start && end && start < today && today <= end) {
+    box.append(el("span", "month", "開催中"));
+    box.append(el("span", "day", `〜${end.getMonth() + 1}/${end.getDate()}`));
+    box.append(el("span", "weekday", `${end.getFullYear()}年まで`));
+    return box;
+  }
+  if (!start && !end) {
+    box.append(el("span", "month", "日程"));
+    box.append(el("span", "day", "未定"));
+    box.append(el("span", "weekday", "公式ページで確認"));
+    return box;
+  }
+  const main = start || end;
+  box.append(el("span", "month", `${main.getFullYear()}年${main.getMonth() + 1}月`));
+  box.append(el("span", "day", String(main.getDate())));
+  box.append(el("span", "weekday", weekdayNames[main.getDay()]));
+  if (start && end && event.start_date !== event.end_date) {
+    const sameMonth = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
+    box.append(el("span", "until", sameMonth
+      ? `〜${end.getDate()}日`
+      : `〜${end.getMonth() + 1}月${end.getDate()}日`));
+  }
+  return box;
 }
 
-function eventCard(event) {
-  const card = el("article", "card");
-  card.append(el("span", "badge", `${stateNames[event.state] || event.state || ""} ${event.city || ""}`.trim()));
-  card.append(el("h3", "", event.title));
-  card.append(el("div", "meta", eventDateLabel(event)));
-  if (event.venue) card.append(el("div", "meta", `会場：${event.venue}`));
-  if (event.description) card.append(el("p", "", event.description));
-  card.append(el("div", "spacer"));
+function eventRow(event) {
+  const row = el("article", "event");
+  row.append(dateBlock(event));
+
+  const body = el("div");
+  body.append(el("h3", "", event.title));
+  const area = [event.city, event.state].filter(Boolean).join(", ");
+  if (event.venue || area) {
+    const place = el("p", "place", event.venue || area);
+    if (event.venue && area) {
+      place.append(el("span", "area", ` ／ ${area}`));
+    }
+    body.append(place);
+  }
+  if (event.description) body.append(el("p", "desc", event.description));
+  row.append(body);
+
   const url = safeUrl(event.url);
   if (url) {
-    const link = el("a", "button", "公式情報を見る");
+    const link = el("a", "official", "公式情報");
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    card.append(link);
+    row.append(link);
   }
-  return card;
+  return row;
 }
 
 function renderLocal(state, keyword) {
@@ -82,10 +122,10 @@ function renderLocal(state, keyword) {
     if (!visible.length) continue;
     total += visible.length;
     const group = el("div", "local-group");
-    group.append(el("h3", "city", `${city}（${visible.length}件）`));
-    const grid = el("div", "grid");
-    for (const event of visible) grid.append(eventCard(event));
-    group.append(grid);
+    const head = el("h3", "city", city);
+    head.append(el("span", "count", `${visible.length}件`));
+    group.append(head);
+    for (const event of visible) group.append(eventRow(event));
     list.append(group);
   }
   document.getElementById("localEmpty").hidden = total > 0;
@@ -96,7 +136,7 @@ function renderEvents(state, keyword) {
   list.replaceChildren();
   const visible = events.filter((item) => !localCities.includes(item.city) && matches(item, state, keyword));
   document.getElementById("eventEmpty").hidden = visible.length > 0;
-  for (const event of visible) list.append(eventCard(event));
+  for (const event of visible) list.append(eventRow(event));
 }
 
 function renderOrganizations(state, keyword) {
@@ -106,47 +146,84 @@ function renderOrganizations(state, keyword) {
   document.getElementById("organizationEmpty").hidden = visible.length > 0;
 
   for (const org of visible) {
-    const card = el("article", "card");
-    card.append(el("span", "badge blue", `${stateNames[org.state] || org.state || ""} ${org.city || ""}`.trim()));
-    card.append(el("h3", "", org.name));
-    if (org.name_ja) card.append(el("div", "meta", org.name_ja));
-    if (org.description) card.append(el("p", "", org.description));
-    card.append(el("div", "spacer"));
+    const box = el("article", "org");
+    const area = [stateNames[org.state] || org.state, org.city].filter(Boolean).join(" ");
+    if (area) box.append(el("p", "area", area));
+    box.append(el("h3", "", org.name_ja || org.name));
+    if (org.name_ja && org.name) box.append(el("p", "en", org.name));
+    if (org.description) box.append(el("p", "desc", org.description));
     const url = safeUrl(org.url);
     if (url) {
-      const link = el("a", "button", "公式サイト");
+      const link = el("a", "", "公式サイト");
       link.href = url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      card.append(link);
+      box.append(link);
     }
-    list.append(card);
+    list.append(box);
   }
+}
+
+// The same story often arrives from several outlets. Collapse items whose
+// headline matches once the trailing " - Source" part is removed.
+function newsKey(item) {
+  let title = String(item.title || "").toLowerCase();
+  if (item.source) {
+    const suffix = ` - ${String(item.source).toLowerCase()}`;
+    if (title.endsWith(suffix)) title = title.slice(0, -suffix.length);
+  }
+  return title.replace(/[^a-z0-9぀-ヿ一-鿿]+/g, " ").trim();
+}
+
+function dedupeNews(items) {
+  const seen = new Set();
+  return items.filter((item) => {
+    const key = newsKey(item);
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function newsRow(item) {
+  const box = el("article", "news-item");
+  const meta = el("div", "meta");
+  const bits = [stateNames[item.state] || item.state, item.source, item.published_label].filter(Boolean);
+  bits.forEach((bit, index) => {
+    if (index) meta.append(document.createElement("br"));
+    meta.append(document.createTextNode(bit));
+  });
+  box.append(meta);
+
+  const heading = el("h3");
+  const url = safeUrl(item.url);
+  if (url) {
+    const link = el("a", "", item.title);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    heading.append(link);
+  } else {
+    heading.textContent = item.title;
+  }
+  heading.title = item.title || "";
+  box.append(heading);
+  return box;
 }
 
 function renderNews(state, keyword) {
   const list = document.getElementById("newsList");
   list.replaceChildren();
-  const visible = news.filter((item) => matches(item, state, keyword));
+  const visible = dedupeNews(news.filter((item) => matches(item, state, keyword)));
   document.getElementById("newsEmpty").hidden = visible.length > 0;
 
-  for (const item of visible) {
-    const box = el("article", "news-item");
-    const heading = el("h3");
-    const url = safeUrl(item.url);
-    if (url) {
-      const link = el("a", "", item.title);
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      heading.append(link);
-    } else {
-      heading.textContent = item.title;
-    }
-    box.append(heading);
-    const bits = [stateNames[item.state] || item.state, item.source, item.published_label].filter(Boolean);
-    box.append(el("div", "meta", bits.join(" ／ ")));
-    list.append(box);
+  for (const item of visible.slice(0, NEWS_FIRST_SHOWN)) list.append(newsRow(item));
+  const rest = visible.slice(NEWS_FIRST_SHOWN);
+  if (rest.length) {
+    const details = el("details", "more");
+    details.append(el("summary", "", `残りの新着候補も見る（あと${rest.length}件）`));
+    for (const item of rest) details.append(newsRow(item));
+    list.append(details);
   }
 }
 
@@ -180,7 +257,7 @@ async function init() {
   events = Array.isArray(eventData) ? eventData : eventData.events || [];
   news = Array.isArray(newsData) ? newsData : newsData.items || [];
 
-  const statusNode = document.getElementById("status");
+  const statusNode = document.getElementById("statusText") || document.getElementById("status");
   if (status.last_checked_label) {
     statusNode.textContent = `最終自動確認：${status.last_checked_label}`;
   } else if (status.last_checked) {
