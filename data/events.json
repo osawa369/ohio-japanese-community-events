@@ -1,5 +1,16 @@
 [
   {
+    "title": "New Year, New You: Guided Canal Walk",
+    "state": "OH",
+    "city": "Piqua",
+    "venue": "Johnston Farm & Indian Agency",
+    "start_date": "2027-01-01",
+    "end_date": "2027-01-01",
+    "description": "Miami and Erie Canal沿いを歩くガイド付きウォークです。正午開始、参加費10ドルです。",
+    "url": "https://www.johnstonfarmohio.com/",
+    "source": "Johnston Farm & Indian Agency"
+  },
+  {
     "city": "Dayton",
     "description": "現代日本の陶芸作品30点以上を紹介する展示です。",
     "end_date": "2027-01-03",
@@ -31,17 +42,6 @@
     "description": "See timeless Bible stories reimagined through paintings, prints, sculpture and more.",
     "url": "https://www.daytonartinstitute.org/do-see/exhibitions/2026/11/14/good-book-bible-stories-from-the-collection",
     "source": "Dayton Art Institute exhibitions"
-  },
-  {
-    "title": "New Year, New You: Guided Canal Walk",
-    "state": "OH",
-    "city": "Piqua",
-    "venue": "Johnston Farm & Indian Agency",
-    "start_date": "2027-01-01",
-    "end_date": "2027-01-01",
-    "description": "Miami and Erie Canal沿いを歩くガイド付きウォークです。正午開始、参加費10ドルです。",
-    "url": "https://www.johnstonfarmohio.com/",
-    "source": "Johnston Farm & Indian Agency"
   },
   {
     "title": "Bayou Blue",
